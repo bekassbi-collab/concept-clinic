@@ -43,9 +43,13 @@ def request(url, payload=None, origin=False):
 def main():
     print('Подготовка Cloudflare. Пароль от GitHub и Cloudflare вводить здесь не нужно.')
     wrangler = ROOT / 'node_modules/.bin/wrangler'
+    # Explicitly permit only Wrangler's two executable build dependencies.
+    # Rebuild also repairs a previous install stopped by pnpm's build policy.
+    (ROOT / 'pnpm-workspace.yaml').write_text('allowBuilds:\n  esbuild: true\n  workerd: true\n')
     if not wrangler.exists():
         (ROOT / 'package.json').write_text('{"private":true}')
         run([str(NODE / 'corepack'), 'pnpm', 'add', 'wrangler@latest'])
+    run([str(NODE / 'corepack'), 'pnpm', 'rebuild', 'esbuild', 'workerd'])
     def cf(*args, **kwargs):
         return run([str(wrangler), *args], **kwargs)
     identity = cf('whoami', capture=True)
