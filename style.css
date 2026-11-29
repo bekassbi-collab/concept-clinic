@@ -4,3 +4,6 @@
 
 .photo img,.team-visual img{transform:none;object-position:center 65%}
 @media(max-width:760px){.photo img,.team-visual img{transform:none;object-position:center 65%}}
+
+/* Text-only first screen; doctor remains in the team section. */
+.hero{grid-template-columns:1fr;gap:0}.hero-copy{max-width:820px}.hero h1{max-width:820px}
