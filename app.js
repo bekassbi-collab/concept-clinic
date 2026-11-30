@@ -28,7 +28,8 @@ document.querySelectorAll('a[href="#quiz"]').forEach(link=>{link.setAttribute('a
 document.getElementById('quiz-close').addEventListener('click',()=>quizDialog.close());
 quizDialog.addEventListener('close',()=>{remember();document.body.style.overflow=previousOverflow;if(quizOpener?.isConnected)quizOpener.focus({preventScroll:true})});
 quizDialog.addEventListener('click',event=>{if(event.target!==quizDialog)return;const r=quizDialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)quizDialog.close()});
-if(location.hash==='#quiz')openQuiz();
+// Open the quiz only after a visitor clicks a quiz button.
+
 
 let sendingLead=false;
 async function submitLead(){
