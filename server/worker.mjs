@@ -16,7 +16,7 @@ async function telegram(env,text){
  const data=await response.json();if(!response.ok||!data.ok)throw new Error('telegram_unavailable');return data.result.message_id;
 }
 const titles=['Количество зубов','Как давно отсутствуют','Текущие конструкции','Что беспокоит и желаемый результат','Вопросы и опасения','Предыдущие обращения','Когда удобно прийти','Возраст'];
-function leadText(row){const answers=JSON.parse(row.answers);return ['Новая заявка · CONCEPT CLINIC','ID: '+row.id,'Имя: '+row.name,'Телефон: +'+row.phone,'',...answers.map((a,i)=>titles[i]+': '+a.answer)].join('\n').slice(0,3900)}
+function leadText(row){const answers=JSON.parse(row.answers);return ['Новая заявка · CONCEPT CLINIC','Направление: Имплантация','ID: '+row.id,'Имя: '+row.name,'Телефон: +'+row.phone,'',...answers.map((a,i)=>titles[i]+': '+a.answer)].join('\n').slice(0,3900)}
 function reply(data,status,origin){return new Response(JSON.stringify(data),{status,headers:{'Content-Type':'application/json; charset=utf-8','Access-Control-Allow-Origin':origin,'Access-Control-Allow-Methods':'POST, OPTIONS','Access-Control-Allow-Headers':'Content-Type','Vary':'Origin','Cache-Control':'no-store'}})}
 export default {async fetch(request,env){
  const origin=env.ALLOWED_ORIGIN||allowedDefault;
@@ -46,7 +46,7 @@ export default {async fetch(request,env){
  const random=new Uint32Array(1);crypto.getRandomValues(random);const discount=chooseDiscount(random[0]/4294967296),code='CC-'+crypto.randomUUID().replaceAll('-','').slice(0,12).toUpperCase();
  await env.DB.prepare('INSERT INTO awards (phone,discount,code,lead_id,created_at) VALUES (?,?,?,?,?) ON CONFLICT(phone) DO NOTHING').bind(row.phone,discount,code,row.id,new Date().toISOString()).run();
  const award=await env.DB.prepare('SELECT * FROM awards WHERE phone=?').bind(row.phone).first();
- if(!award.notified){try{await telegram(env,['Скидка по заявке · CONCEPT CLINIC','ID: '+row.id,'Имя: '+row.name,'Телефон: +'+row.phone,'Скидка: '+award.discount+'%','Код: '+award.code].join('\n'));await env.DB.prepare('UPDATE awards SET notified=1 WHERE phone=?').bind(row.phone).run()}catch{return reply({error:'delivery_pending',retryable:true},503,origin)}}
+ if(!award.notified){try{await telegram(env,['Скидка по заявке · CONCEPT CLINIC','Направление: Имплантация','ID: '+row.id,'Имя: '+row.name,'Телефон: +'+row.phone,'Скидка: '+award.discount+'%','Код: '+award.code].join('\n'));await env.DB.prepare('UPDATE awards SET notified=1 WHERE phone=?').bind(row.phone).run()}catch{return reply({error:'delivery_pending',retryable:true},503,origin)}}
  return reply({ok:true,discount:award.discount,code:award.code},200,origin);
  }
  return reply({error:'not_found'},404,origin);
