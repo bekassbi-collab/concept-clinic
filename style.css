@@ -22,3 +22,13 @@
   .mobile-bar a{animation:diagnosis-nudge 7s ease-in-out 3s infinite}
   .mobile-bar a:hover,.mobile-bar a:focus-visible,.mobile-bar a:active{animation:none;transform:none}
 }
+
+/* Verified qualifications gallery: kept hidden until real documents are supplied. */
+[hidden]{display:none!important}
+.credentials-section{padding:72px 0 88px;background:var(--ice);border-block:1px solid var(--line)}
+.credentials-heading{display:grid;grid-template-columns:1.2fr 1fr;gap:60px;align-items:start}
+.credentials-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:30px}
+.credential-card{display:block;padding:16px;background:white;border:1px solid var(--line);border-radius:10px}
+.credential-card img{display:block;width:100%;aspect-ratio:3/4;object-fit:contain;background:#f8fafb}
+.credential-card h3{margin:18px 0 6px}.credential-card p{margin:0;color:var(--muted);font-size:14px}
+@media(max-width:760px){.credentials-section{padding:55px 0}.credentials-heading{grid-template-columns:1fr;gap:0}.credentials-grid{grid-template-columns:1fr;gap:18px}}
