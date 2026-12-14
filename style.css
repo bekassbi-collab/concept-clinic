@@ -63,3 +63,9 @@
 .videos-heading{margin:48px 0 16px}.videos-heading h3{font-size:22px}
 .videos-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -20px;padding:0 20px 8px;scrollbar-width:none}.videos-track::-webkit-scrollbar{display:none}
 .video-card{flex:0 0 72%;scroll-snap-align:start}}
+.doctor-role{font-size:14px!important;letter-spacing:.4px;color:var(--blue)!important;margin:-8px 0 22px}
+.doctor-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 24px}
+.doctor-facts div{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.doctor-facts strong{display:block;font-size:24px;font-weight:400;letter-spacing:-.6px;color:var(--ink)}
+.doctor-facts span{display:block;font-size:12px;line-height:1.4;color:var(--muted);margin-top:4px}
+@media(max-width:760px){.doctor-facts{gap:8px}.doctor-facts div{padding:12px}.doctor-facts strong{font-size:20px}.doctor-facts span{font-size:11px}}
