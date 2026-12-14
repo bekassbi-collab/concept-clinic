@@ -1,13 +1,14 @@
+// Order on the site (6 questions). Each one keeps its slot in the 8 answers the server expects.
 const questions = [
- {title:'Сколько зубов вы хотите восстановить?',options:['Один зуб','Несколько зубов','Все зубы на одной челюсти','Все зубы на обеих челюстях','Пока не знаю — нужна консультация']},
- {title:'Как давно отсутствуют зубы, которые хотите восстановить?',options:['Меньше 3 месяцев','От 3 месяцев до года','Больше года','Зубы ещё на месте, хочу обсудить их восстановление','Сложно ответить']},
- {title:'Используете ли вы сейчас протез или другую конструкцию?',options:['Съёмный протез','Мост или коронки','Есть разные конструкции','Нет','Не знаю, как называется']},
- {title:'Что вас больше всего беспокоит и какой результат вы хотите получить?',type:'text',hint:'Например: неудобно жевать, стесняюсь улыбаться, протез мешает. Опишите своими словами.'},
- {title:'Что вызывает больше всего вопросов или опасений?',type:'multi',hint:'Можно выбрать несколько вариантов.',options:['Стоимость лечения','Боль и сама процедура','Приживётся ли имплант','Сколько времени займёт восстановление','Как будут выглядеть новые зубы','Как выбрать врача','Пока опасений нет — хочу узнать варианты']},
- {title:'Обращались ли вы уже к врачу по поводу восстановления этих зубов?',options:['Нет, это будет первое обращение','Да, но пока не принял решение','Есть предложенный план — хочу обсудить ещё один вариант','Уже проходил лечение, но вопрос остался']},
- {title:'Когда вам было бы удобно прийти на приём?',options:['В ближайшие несколько дней','В течение недели','Позже, до 25 декабря','Пока хочу уточнить детали']},
- {title:'Сколько вам лет?',options:['До 25 лет','25–34 года','35–44 года','45–54 года','55–64 года','65 лет и старше']}
+ {slot:0,title:'Сколько зубов вы хотите восстановить?',options:['Один зуб','Несколько зубов','Все зубы на одной челюсти','Все зубы на обеих челюстях','Пока не знаю — нужна консультация']},
+ {slot:1,title:'Как давно отсутствуют зубы, которые хотите восстановить?',options:['Меньше 3 месяцев','От 3 месяцев до года','Больше года','Зубы ещё на месте, хочу обсудить их восстановление','Сложно ответить']},
+ {slot:3,title:'Что вас больше всего беспокоит?',type:'multi',hint:'Можно выбрать несколько вариантов.',options:['Неудобно жевать','Стесняюсь улыбаться','Протез мешает или натирает','Соседние зубы смещаются','Хочу надёжное решение надолго','Другое — расскажу на консультации']},
+ {slot:4,title:'Что вызывает больше всего вопросов или опасений?',type:'multi',hint:'Можно выбрать несколько вариантов.',options:['Стоимость лечения','Боль и сама процедура','Приживётся ли имплант','Сколько времени займёт восстановление','Как будут выглядеть новые зубы','Как выбрать врача','Пока опасений нет — хочу узнать варианты']},
+ {slot:6,title:'Когда вам было бы удобно прийти на приём?',options:['В ближайшие несколько дней','В течение недели','Позже, до 10 января','Пока хочу уточнить детали']},
+ {slot:7,title:'Сколько вам лет?',options:['До 25 лет','25–34 года','35–44 года','45–54 года','55–64 года','65 лет и старше']}
 ];
+const NOT_ASKED='Не спрашивали на сайте — уточнить при звонке';
+function serverAnswers(){const out=Array(8).fill(NOT_ASKED);questions.forEach((q,i)=>{out[q.slot]=answers[i]});return out}
 const answers=Array(questions.length).fill(null);let step=0;const contact={name:'',phone:'',consent:false};
 const content=document.getElementById('quiz-content'),form=document.getElementById('quiz-form'),error=document.getElementById('quiz-error'),back=document.getElementById('back'),next=document.getElementById('next');
 function el(tag,text,cls){const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n}
@@ -20,6 +21,7 @@ function render(focus=false){error.textContent='';content.replaceChildren();back
  else{const heading=el('h3','Оставьте заявку на бесплатную диагностику');heading.tabIndex=-1;content.append(heading,el('p','Укажите контакты для связи. После отправки заявки вы сможете получить персональную скидку.','hint'));[['name','Как к вам обращаться? *','text','Ваше имя'],['phone','Ваш номер WhatsApp *','tel','+7XXXXXXXXXX']].forEach(([id,title,type,placeholder])=>{const label=el('label',null,'field');label.append(el('span',title));const i=el('input');i.id=id;i.name=id;i.type=type;i.autocomplete=id==='name'?'given-name':'tel';i.required=true;i.placeholder=placeholder;i.setAttribute('aria-required','true');i.maxLength=id==='name'?80:12;i.value=id==='phone'?normalizePhone(contact.phone):contact.name;if(id==='name'){i.minLength=2}else{i.inputMode='tel';i.pattern='\\+7[0-9]{10}';i.addEventListener('input',()=>{i.value=normalizePhone(i.value);contact.phone=i.value});i.addEventListener('paste',event=>{const text=event.clipboardData?.getData('text');if(text){event.preventDefault();i.value=normalizePhone(text);contact.phone=i.value}});i.addEventListener('keydown',event=>{if(event.key==='Backspace'&&i.selectionStart<=2&&i.selectionEnd<=2){event.preventDefault()}if(event.key==='Delete'&&i.selectionStart<2&&i.selectionEnd<=2){event.preventDefault()}})}label.append(i);content.append(label)});const consent=el('label',null,'consent'),check=el('input');check.type='checkbox';check.id='consent';check.checked=contact.consent;consent.append(check,el('span','Согласен(на) на обработку и передачу указанных контактов и ответов CONCEPT CLINIC для связи по моей заявке.'));content.append(consent);const review=el('details',null,'review');review.append(el('summary','Проверить мои ответы'));const dl=el('dl');questions.forEach((q,i)=>{dl.append(el('dt',q.title),el('dd',Array.isArray(answers[i])?answers[i].join(', '):answers[i]))});review.append(dl);content.append(review)}if(focus){content.querySelector('h3').focus({preventScroll:true});document.getElementById('quiz-dialog').scrollTo({top:0,behavior:'instant'})}}
 form.addEventListener('submit',event=>{event.preventDefault();remember();if(step<questions.length){if(!answers[step]||(Array.isArray(answers[step])&&!answers[step].length)||(typeof answers[step]==='string'&&!answers[step].trim())){error.textContent=questions[step].type==='text'?'Пожалуйста, опишите вашу ситуацию.':'Пожалуйста, выберите подходящий ответ.';return}step++;render(true);return}if(contact.name.trim().length<2||!/[\p{L}]/u.test(contact.name)){error.textContent='Укажите ваше имя.';document.getElementById('name').focus();return}const digits=contact.phone.replace(/\D/g,'');if(!/^7[0-9]{10}$/.test(digits)){error.textContent='Введите полный номер: +7 и ещё 10 цифр.';document.getElementById('phone').focus();return}if(!contact.consent){error.textContent='Подтвердите согласие на обработку заявки.';return}if(window.CONCEPT_API_BASE){submitLead();return}const message=['Здравствуйте! Хочу записаться на бесплатную диагностику в CONCEPT CLINIC.','Имя: '+contact.name.trim(),'WhatsApp: '+contact.phone.trim(),'',...questions.map((q,i)=>`${i+1}. ${q.title}\n${Array.isArray(answers[i])?answers[i].join(', '):answers[i].trim()}`)].join('\n');window.location.assign(wa(message));});
 back.addEventListener('click',()=>{remember();if(step>0){step--;render(true)}});render();
+content.addEventListener('change',event=>{if(step>=questions.length||questions[step].type||event.target.type!=='radio')return;remember();const current=step;setTimeout(()=>{if(step===current&&answers[step]){step++;render(true)}},280)});
 
 const quizDialog=document.getElementById('quiz-dialog');
 let quizOpener=null,previousOverflow='';
@@ -37,9 +39,17 @@ async function submitLead(){
  try{
   let pending;try{pending=JSON.parse(sessionStorage.getItem('concept-pending-lead'))}catch{}
   if(!pending?.id||!pending?.receipt){const b=new Uint8Array(32);crypto.getRandomValues(b);pending={id:crypto.randomUUID(),receipt:[...b].map(x=>x.toString(16).padStart(2,'0')).join('')};sessionStorage.setItem('concept-pending-lead',JSON.stringify(pending))}
-  const response=await fetch(window.CONCEPT_API_BASE.replace(/\/$/,'')+'/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...pending,name:contact.name.trim(),phone:contact.phone,answers,consent:contact.consent}),signal:AbortSignal.timeout(25000)});
+  const response=await fetch(window.CONCEPT_API_BASE.replace(/\/$/,'')+'/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...pending,name:contact.name.trim(),phone:contact.phone,answers:serverAnswers(),consent:contact.consent}),signal:AbortSignal.timeout(25000)});
   const result=await response.json();if(!response.ok||!result.ok)throw Error('delivery_failed');
   sessionStorage.setItem('concept-submitted-lead',JSON.stringify({...pending,api:window.CONCEPT_API_BASE}));sessionStorage.removeItem('concept-pending-lead');
   location.assign('thank-you.html');
  }catch{error.textContent='Не удалось подтвердить отправку заявки. Ваши ответы остались в форме. Попробуйте ещё раз или напишите нам в WhatsApp.';next.disabled=false;back.disabled=false;next.textContent='Отправить заявку и получить скидку';sendingLead=false}
 }
+
+// Mobile button: shown once the first screen's button is scrolled away, hidden near the quiz block and contacts.
+(function(){
+ const bar=document.getElementById('mobile-bar');if(!bar||!('IntersectionObserver' in window))return;
+ const visible=new Set();
+ const observer=new IntersectionObserver(entries=>{entries.forEach(e=>e.isIntersecting?visible.add(e.target):visible.delete(e.target));bar.hidden=visible.size>0},{threshold:0.15});
+ ['.hero-actions','.quiz-section','.contact-section'].forEach(sel=>{const el=document.querySelector(sel);if(el)observer.observe(el)});
+})();
