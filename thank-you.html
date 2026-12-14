@@ -43,6 +43,23 @@ p{color:#627885;line-height:1.7}
 @media(max-width:600px){.thank-you{padding:32px 18px 30px;border-radius:20px}h1{font-size:31px}.wheel-section h2{font-size:24px}.award strong{font-size:56px}}
 @media(prefers-reduced-motion:reduce){.wheel{transition:none}.check,.award{animation:none}}
 </style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '3089075744772715');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=3089075744772715&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 </head><body><main class="thank-you"><a class="brand-name" href="./">CONCEPT CLINIC</a><div class="check" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="m8 16 5 5 11-12" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h1>Спасибо!<br>Заявка получена.</h1><p class="lead-text">Администратор свяжется с вами в рабочее время, чтобы подобрать удобное время бесплатной консультации.</p>
 <section class="wheel-section" aria-labelledby="wheel-title"><div class="eyebrow" style="justify-content:center">БОНУС К ВАШЕЙ ЗАЯВКЕ</div><h2 id="wheel-title">Крутите колесо — заберите скидку</h2><p class="sub">Одна попытка на номер телефона.</p>
 <div class="wheel-wrap"><svg class="wheel-pointer" viewBox="0 0 34 44" aria-hidden="true"><path d="M17 44 2 12A15 15 0 1 1 32 12Z" fill="#153345"/><circle cx="17" cy="14" r="6" fill="#f6d27a"/></svg><div class="wheel" id="discount-wheel" aria-hidden="true"></div><div class="wheel-center" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-2.5 0-3.5 1-5 1S4 3.5 4 6c0 3 1 4.5 1.5 8 .4 3 1 6 2.5 6s1.6-3 2.5-5c.4-.9.9-1 1.5-1s1.1.1 1.5 1c.9 2 1 5 2.5 5s2.1-3 2.5-6c.5-3.5 1.5-5 1.5-8 0-2.5-1.5-2-3-2s-2.5-1-5-1z"/></svg>CONCEPT</div></div>
@@ -68,6 +85,8 @@ const SEG=[10,20,10,10,20,10,30,10,20,10,10,20,10,20,10,10,20,10,20,10];
  wheel.innerHTML=out+'</svg>'})();
 let lead=null,award=null,busy=false;
 try{lead=JSON.parse(sessionStorage.getItem('concept-submitted-lead'));award=JSON.parse(sessionStorage.getItem(preview?'concept-preview-award':'concept-server-award'))}catch{}
+// Meta Pixel: Lead only after a server-confirmed submission, once per lead (eventID = lead id for future CAPI dedup).
+if(!preview&&lead?.id&&lead?.receipt&&typeof fbq==='function'){let done=null;try{done=sessionStorage.getItem('concept-lead-tracked')}catch{}if(done!==lead.id){fbq('track','Lead',{content_name:'Квиз имплантация',content_category:'Имплантация'},{eventID:lead.id});try{sessionStorage.setItem('concept-lead-tracked',lead.id)}catch{}}}
 if(award&&(![10,20,30].includes(award.discount)||!/^CC-[A-F0-9]{12}$/.test(award.code)||(!preview&&award.leadId!==lead?.id)))award=null;
 function angleFor(discount,seg){const idx=Number.isInteger(seg)&&SEG[seg]===discount?seg:SEG.indexOf(discount);return 360*6+(360-(idx*18+9))}
 function pickSeg(discount){const all=SEG.map((v,i)=>v===discount?i:-1).filter(i=>i>=0);return all[Math.floor(Math.random()*all.length)]}
@@ -87,4 +106,5 @@ if(![10,20,30].includes(result.discount)||!/^CC-[A-F0-9]{12}$/.test(result.code)
 const seg=pickSeg(result.discount);award={discount:result.discount,code:result.code,leadId:lead?.id,seg};try{sessionStorage.setItem(preview?'concept-preview-award':'concept-server-award',JSON.stringify(award))}catch{}
 const jitter=(Math.random()-.5)*10;wheel.style.transform='rotate('+(angleFor(award.discount,seg)+jitter)+'deg)';setTimeout(()=>{showAward(true);busy=false},matchMedia('(prefers-reduced-motion: reduce)').matches?0:5300);
 }catch{busy=false;spin.disabled=false;spin.textContent='Крутить колесо';status.textContent='Не удалось подтвердить скидку. Повторите попытку — новая скидка не будет разыграна, если результат уже сохранён.'}});
+document.querySelectorAll('#book-award,#book-now').forEach(a=>a.addEventListener('click',()=>{if(typeof fbq==='function')fbq('track','Contact',{content_name:a.id==='book-award'?'WhatsApp со скидкой':'WhatsApp без скидки'})}));
 </script></body></html>
