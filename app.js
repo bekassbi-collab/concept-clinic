@@ -51,5 +51,5 @@ async function submitLead(){
  const bar=document.getElementById('mobile-bar');if(!bar||!('IntersectionObserver' in window))return;
  const visible=new Set();
  const observer=new IntersectionObserver(entries=>{entries.forEach(e=>e.isIntersecting?visible.add(e.target):visible.delete(e.target));bar.hidden=visible.size>0},{threshold:0.15});
- ['.hero-actions','.reviews-section .button','.quiz-section','.contact-section'].forEach(sel=>{const el=document.querySelector(sel);if(el)observer.observe(el)});
+ ['.hero-actions','.doctor-copy .button','.reviews-section .button','.quiz-section','.contact-section'].forEach(sel=>{const el=document.querySelector(sel);if(el)observer.observe(el)});
 })();
