@@ -69,3 +69,101 @@
 .doctor-facts strong{display:block;font-size:24px;font-weight:400;letter-spacing:-.6px;color:var(--ink)}
 .doctor-facts span{display:block;font-size:12px;line-height:1.4;color:var(--muted);margin-top:4px}
 @media(max-width:760px){.doctor-facts{gap:8px}.doctor-facts div{padding:12px}.doctor-facts strong{font-size:20px}.doctor-facts span{font-size:11px}}
+
+/* ===== Design polish 2026-12-14 ===== */
+:root{--sky:#8fd0f2;--shadow-sm:0 2px 10px #12394b0d;--shadow-md:0 14px 40px #12394b17;--shadow-lg:0 30px 80px #0c2a3a33}
+html{scroll-behavior:smooth}
+/* Buttons */
+.button{background:linear-gradient(135deg,#1f84bb 0%,#155f88 100%);box-shadow:0 10px 26px #176b9840,inset 0 1px 0 #ffffff26;transition:transform .2s,box-shadow .2s,filter .2s}
+.button:hover{transform:translateY(-2px);box-shadow:0 16px 34px #176b984d,inset 0 1px 0 #ffffff26;filter:saturate(1.1)}
+.button span[aria-hidden]{display:inline-block;transition:transform .2s}.button:hover span[aria-hidden]{transform:translateX(4px)}
+/* Hero */
+.hero2{position:relative;max-width:1440px;margin:0 auto;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:0;padding:56px 48px 70px;overflow:hidden}
+.hero2:before{content:'';position:absolute;inset:-20% -10% auto auto;width:60%;height:120%;background:radial-gradient(closest-side,#d9eef9 0%,#ffffff00 70%);z-index:-1}
+.hero2-inner{grid-column:1;grid-row:1;padding:0;max-width:none}
+.hero2-media{grid-column:2;grid-row:1;position:relative;height:640px;border-radius:32px;overflow:visible}
+.hero2-video{width:100%;height:100%;object-fit:cover;object-position:50% 30%;border-radius:32px;display:block;background:#123a4d;box-shadow:var(--shadow-lg)}
+.hero2-shade{position:absolute;inset:0;border-radius:32px;background:linear-gradient(180deg,#0c2a3a00 55%,#0c2a3a8c 100%);pointer-events:none}
+.hero2-badge{position:absolute;display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:16px;background:#ffffffe6;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:var(--shadow-md);color:var(--ink);font-size:13px;line-height:1.3;animation:float 6s ease-in-out infinite}
+.hero2-badge small{display:block;color:var(--muted);font-size:12px}
+.hero2-badge strong{font-weight:500}
+.hero2-badge-doc{left:-34px;bottom:44px}
+.hero2-badge-doc img{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:50% 20%}
+.hero2-badge-rate{right:-22px;top:40px;animation-delay:-3s}
+.hero2-badge-rate b{font-size:30px;font-weight:400;letter-spacing:-1px}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.hero2-pill{display:inline-flex;align-items:center;gap:9px;padding:7px 14px;border-radius:30px;background:#e9f5fb;color:var(--deep);font-size:13px;font-weight:500}
+.hero2-pill .dot{width:8px;height:8px;border-radius:50%;background:#20b36b;box-shadow:0 0 0 0 #20b36b80;animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px #20b36b00}100%{box-shadow:0 0 0 0 #20b36b00}}
+.hero2 h1{font-size:clamp(42px,4.6vw,68px);line-height:1.05;letter-spacing:-2.6px;margin:22px 0 22px;max-width:640px}
+.hero2-text{font-size:18px;line-height:1.65;color:var(--muted);max-width:520px;margin:0 0 30px}
+.hero2-actions{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.button-hero{font-size:16px;padding:19px 30px;min-height:60px;border-radius:12px}
+.hero2-bonus{margin:0;font-size:13px;color:var(--muted)}
+.hero2-points{list-style:none;padding:0;margin:40px 0 0;display:grid;grid-template-columns:repeat(3,auto);gap:0;max-width:600px;border-top:1px solid var(--line)}
+.hero2-points li{padding:18px 20px 0 0;font-size:15px;font-weight:500;color:var(--ink)}
+.hero2-points li+li{padding-left:20px;border-left:1px solid var(--line)}
+.hero2-points small{display:block;font-size:12px;font-weight:400;color:var(--muted);margin-top:3px}
+@media(max-width:1100px){.hero2{padding:40px 30px 56px}.hero2-media{height:560px}.hero2-badge-doc{left:-16px}.hero2-badge-rate{right:-10px}}
+@media(max-width:760px){
+ .hero2{display:block;padding:0;min-height:calc(100svh - 70px);color:#fff;background:#0c2a3a}
+ .hero2:before{display:none}
+ .hero2-media{position:absolute;inset:0;height:auto;border-radius:0}
+ .hero2-video,.hero2-shade{border-radius:0;box-shadow:none}
+ .hero2-video{object-position:58% 20%}
+ .hero2-shade{background:linear-gradient(180deg,#0c2a3a59 0%,#0c2a3a26 22%,#0c2a3a99 48%,#0c2a3af2 72%,#0c2a3a 100%)}
+ .hero2-badge-doc{display:none}
+ .hero2-badge-rate{right:16px;top:16px;padding:8px 12px;border-radius:12px;animation:none}.hero2-badge-rate b{font-size:22px}.hero2-badge-rate small{font-size:11px}
+ .hero2-inner{position:relative;z-index:1;min-height:calc(100svh - 70px);display:flex;flex-direction:column;justify-content:flex-end;padding:120px 22px 30px}
+ .hero2-pill{background:#ffffff26;color:#fff;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:12px}
+ .hero2 h1{font-size:40px;letter-spacing:-1.6px;margin:16px 0 14px;color:#fff}
+ .hero2 h1 em{color:var(--sky)}
+ .hero2-text{font-size:15px;color:#ffffffcc;margin-bottom:22px}
+ .hero2-actions{align-items:stretch}
+ .button-hero{width:100%;max-width:none;background:#fff;color:var(--deep);box-shadow:0 12px 30px #0006;margin-top:0}
+ .hero2-bonus{color:#ffffffb3;text-align:center}
+ .hero2-points{grid-template-columns:repeat(3,1fr);margin-top:24px;border-top-color:#ffffff2e}
+ .hero2-points li{padding:14px 8px 0 0;font-size:12.5px;color:#fff;line-height:1.3}
+ .hero2-points li+li{padding-left:10px;border-left-color:#ffffff2e}
+ .hero2-points small{font-size:10.5px;color:#ffffff99}
+}
+/* Trust strip */
+.trust-strip{background:linear-gradient(90deg,#f5fafc,#eaf4f9,#f5fafc)}
+.trust-inner span{display:inline-flex;align-items:center;gap:8px;font-weight:500;color:var(--deep)}
+.trust-inner span:before{content:'';width:18px;height:18px;border-radius:50%;background:#176b98 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat;flex:none}
+@media(max-width:760px){.trust-inner span+span:before{content:'';margin-right:0}}
+/* Approach cards */
+.approach-grid article{background:#fff;border:1px solid var(--line);border-radius:18px;padding:30px;box-shadow:var(--shadow-sm);transition:transform .25s,box-shadow .25s}
+.approach-grid article:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.feature-icon{display:inline-flex!important;width:52px;height:52px;border-radius:14px;align-items:center;justify-content:center;background:linear-gradient(135deg,#e6f4fb,#d4ebf7);color:var(--blue);font-size:0!important}
+.feature-icon svg{width:26px;height:26px}
+/* Doctor & videos */
+.doctor-photo{box-shadow:var(--shadow-lg);border-radius:24px}
+.doctor-facts div{box-shadow:var(--shadow-sm)}
+.video-card video{box-shadow:var(--shadow-md);border-radius:18px}
+/* Reviews */
+.review-card{position:relative;background:#fff;box-shadow:var(--shadow-sm);border-radius:18px;transition:transform .25s,box-shadow .25s}
+.review-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.review-card:after{content:'\201C';position:absolute;right:20px;top:4px;font-size:84px;line-height:1;color:#176b981f;font-family:Georgia,serif}
+.reviews-section{background:linear-gradient(180deg,#fff,#f3f9fc)}
+.rating-badge{box-shadow:var(--shadow-md);background:#fff}
+/* FAQ & quiz */
+.quiz-launch-card{box-shadow:var(--shadow-lg);border-radius:22px}
+/* Reveal on scroll */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.hero2-badge,.hero2-pill .dot{animation:none}}
+@media(max-width:760px){
+ .hero2-media{bottom:auto;height:64%}
+ .hero2-video{object-position:55% 35%}
+ .hero2-shade{background:linear-gradient(180deg,#0c2a3a40 0%,#0c2a3a00 30%,#0c2a3a8c 72%,#0c2a3a 100%)}
+}
+@media(max-width:760px){
+ .hero2-media{height:60%}
+ .hero2-video{object-position:55% 25%}
+ .hero2 h1{font-size:34px;line-height:1.08;margin:12px 0 18px}
+ .hero2-text{display:none}
+ .hero2-inner{padding-bottom:24px}
+}
+.trust-inner i{display:none}
+@media(min-width:761px){.trust-inner{justify-content:center;gap:56px}}
