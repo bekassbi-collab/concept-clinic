@@ -51,12 +51,12 @@ async function submitLead(){
  const bar=document.getElementById('mobile-bar');if(!bar||!('IntersectionObserver' in window))return;
  const visible=new Set();
  const observer=new IntersectionObserver(entries=>{entries.forEach(e=>e.isIntersecting?visible.add(e.target):visible.delete(e.target));bar.hidden=visible.size>0},{threshold:0.15});
- ['.hero2-actions','.doctor-copy .button','.reviews-section .button','.quiz-section','.contact-section'].forEach(sel=>{const el=document.querySelector(sel);if(el)observer.observe(el)});
+ ['.hero2-actions','.doctor-copy .button','.implants-section .button','.reviews-section .button','.quiz-section','.contact-section'].forEach(sel=>{const el=document.querySelector(sel);if(el)observer.observe(el)});
 })();
 // Reveal sections on scroll; content stays visible without JS or with reduced motion.
 (function(){
  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- const els=document.querySelectorAll('main section:not(.hero2) h2, .section-intro, .approach-grid article, .doctor-photo, .doctor-copy > *, .video-card, .review-card, .rating-badge, .faq details, .quiz-launch-card, .contact-section .wrap > *');
+ const els=document.querySelectorAll('main section:not(.hero2) h2, .section-intro, .approach-grid article, .doctor-photo, .doctor-copy > *, .video-card, .review-card, .implant-card, .passport-band, .rating-badge, .faq details, .quiz-launch-card, .contact-section .wrap > *');
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
  els.forEach((el,i)=>{const r=el.getBoundingClientRect();if(r.top<innerHeight)return;el.classList.add('reveal');el.style.transitionDelay=(i%3)*80+'ms';io.observe(el)});
 })();
