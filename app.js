@@ -12,7 +12,7 @@ function serverAnswers(){const out=Array(8).fill(NOT_ASKED);questions.forEach((q
 const answers=Array(questions.length).fill(null);let step=0;const contact={name:'',phone:'',consent:false};
 const content=document.getElementById('quiz-content'),form=document.getElementById('quiz-form'),error=document.getElementById('quiz-error'),back=document.getElementById('back'),next=document.getElementById('next');
 function el(tag,text,cls){const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n}
-function wa(text){return 'https://wa.me/77471949217?text='+encodeURIComponent(text)}
+function wa(text){return 'https://wa.me/77067066772?text='+encodeURIComponent(text)}
 document.querySelectorAll('[data-wa]').forEach(a=>a.href=wa('Здравствуйте! Хочу записаться на бесплатную диагностику в CONCEPT CLINIC.'));
 function normalizePhone(value){let digits=String(value||'').replace(/\D/g,'');if((digits.startsWith('7')||digits.startsWith('8'))&&!(digits.length===10&&!String(value).trim().startsWith('+')))digits=digits.slice(1);return '+7'+digits.slice(0,10)}
 function remember(){if(step<questions.length){const q=questions[step];if(q.type==='text')answers[step]=document.getElementById('answer-text').value;else{const vals=[...content.querySelectorAll('input:checked')].map(i=>i.value);answers[step]=q.type==='multi'?vals:(vals[0]||null)}}else{contact.name=document.getElementById('name').value;contact.phone=document.getElementById('phone').value;contact.consent=document.getElementById('consent').checked}}
