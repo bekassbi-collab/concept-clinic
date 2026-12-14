@@ -35,3 +35,18 @@
 .hero-bonus{margin:14px 0 0;font-size:14px;line-height:1.5;color:var(--muted,#5b6b78)}.hero-bonus strong{color:var(--blue);font-weight:500}
 .mobile-bar[hidden]{display:none!important}
 @media(min-width:761px){.mobile-bar{display:none!important}}
+.hero-rating{display:inline-flex;align-items:center;gap:6px;margin:18px 0 4px;font-size:14px;color:var(--ink)}.hero-rating strong{font-weight:600}
+.review-stars{color:#f2a600;letter-spacing:1px}
+.reviews-section{padding:90px 0;background:var(--white)}
+.reviews-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:34px}
+.rating-badge{display:flex;align-items:center;gap:14px;padding:16px 20px;border:1px solid var(--line);border-radius:12px;color:var(--ink);white-space:nowrap}.rating-badge:hover{border-color:var(--blue)}
+.rating-score{font-size:38px;line-height:1;letter-spacing:-1px}.rating-badge small{display:block;font-size:12px;color:var(--muted);margin-top:4px}
+.reviews-track{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.review-card{margin:0;padding:26px;background:var(--ice);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;gap:14px}
+.review-card blockquote{margin:0;font-size:15px;line-height:1.6;color:var(--ink);flex:1}
+.review-card figcaption{display:flex;flex-direction:column;gap:2px;font-size:13px}.review-card figcaption span{color:var(--muted);font-size:12px}
+.reviews-note{font-size:13px;color:var(--muted);margin:22px 0 26px}.reviews-note a{color:var(--blue);text-decoration:underline}
+@media(max-width:900px){.reviews-track{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.reviews-section{padding:60px 0}.reviews-heading{flex-direction:column;align-items:flex-start;gap:8px}
+.reviews-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -20px;padding:0 20px 8px;scrollbar-width:none}.reviews-track::-webkit-scrollbar{display:none}
+.reviews-track{align-items:flex-start}.review-card{flex:0 0 84%;scroll-snap-align:start;padding:22px}.reviews-section .button{width:100%;text-align:center}}
